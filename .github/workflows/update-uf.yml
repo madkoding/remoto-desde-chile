@@ -12,7 +12,9 @@ jobs:
       - uses: actions/checkout@v7
       - name: Leer la UF vigente (mindicador.cl)
         run: |
-          curl -fsS --retry 3 https://mindicador.cl/api/uf > uf.json
+          # mindicador.cl a veces corta la conexión sin respuesta (curl 52), que --retry
+          # no reintenta por sí solo: --retry-all-errors cubre ese caso.
+          curl -fsS --retry 5 --retry-delay 20 --retry-all-errors --max-time 30 https://mindicador.cl/api/uf > uf.json
           jq -e '.serie[0].valor > 0' uf.json > /dev/null
           jq --slurpfile u uf.json '.uf = $u[0].serie[0].valor | .fecha = ($u[0].serie[0].fecha | .[0:10])' assets/params.json > params.tmp
           mv params.tmp assets/params.json
