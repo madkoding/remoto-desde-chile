@@ -16,7 +16,9 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # remote.co responde con error HTTP/2 a lychee aunque abre bien en un navegador
-          args: --no-progress --max-retries 2 --accept 200,206,403,429 --exclude remote.co GUIA.md README.md
+          # Sitios del Estado como previsionsocial.gob.cl devuelven 502 por ratos: más reintentos
+          # con espera evitan abrir un issue por una caída de minutos.
+          args: --no-progress --max-retries 5 --retry-wait-time 30 --accept 200,206,403,429 --exclude remote.co GUIA.md README.md
           fail: false
       - name: Abrir issue si hay enlaces rotos
         if: steps.lychee.outputs.exit_code != 0
