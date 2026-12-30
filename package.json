@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "scripts": { "test": "node --test" },
-  "devDependencies": { "tax-cl": "1.5.1" }
+  "devDependencies": { "tax-cl": "1.5.2" }
 }
